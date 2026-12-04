@@ -1,0 +1,5 @@
+# One host per line. Blank lines and lines starting with # are ignored.
+# A missing port means 443.
+cloudflare.com
+google.com
+github.com

@@ -1,0 +1,5 @@
+/pqscan
+/bin/
+*.exe
+*.test
+*.out

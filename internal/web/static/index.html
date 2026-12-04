@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pqscan — is this post-quantum?</title>
+  <style>
+    :root {
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --paper: #f4efe6;
+      --card: #fffaf3;
+      --line: #d9d0c2;
+      --green: #1f6b45;
+      --green-deep: #143526;
+      --amber: #8a5a12;
+      --red: #8d2f2f;
+      --shadow: 0 18px 40px rgba(40, 32, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #efe4cc 0%, transparent 55%),
+        linear-gradient(180deg, #f7f3eb 0%, var(--paper) 40%, #ebe4d6 100%);
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .mark {
+      margin: 0 0 0.8rem;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+    .lede { margin: 1rem 0 0; font-size: 1.15rem; color: var(--muted); max-width: 36rem; }
+    form { margin-top: 1.8rem; }
+    label { display: block; font-size: 0.95rem; margin-bottom: 0.45rem; }
+    textarea {
+      width: 100%;
+      min-height: 7.5rem;
+      resize: vertical;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      font: 0.92rem/1.45 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      box-shadow: var(--shadow);
+    }
+    textarea:focus { outline: 2px solid var(--green); outline-offset: 2px; }
+    .row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+    button, .chip {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      cursor: pointer;
+    }
+    button[type="submit"] {
+      border: 0;
+      background: var(--green-deep);
+      color: #f4efe6;
+      border-radius: 999px;
+      padding: 0.75rem 1.3rem;
+      font-size: 0.92rem;
+    }
+    button[type="submit"]:disabled { opacity: 0.55; cursor: progress; }
+    button[type="submit"]:focus-visible, .chip:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .hint { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
+    .chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+    }
+    .chip:hover { border-color: var(--green); color: var(--green-deep); }
+    #out { margin-top: 1.6rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .verdict {
+      padding: 1.2rem 1.3rem 0.4rem;
+      border-left: 8px solid var(--muted);
+    }
+    .verdict.yes { border-left-color: var(--green); }
+    .verdict.partial { border-left-color: var(--amber); }
+    .verdict.no { border-left-color: var(--red); }
+    .verdict.bad { border-left-color: var(--ink); }
+    .kicker {
+      margin: 0;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .word {
+      margin: 0.15rem 0 0.4rem;
+      font-size: clamp(3rem, 10vw, 4.6rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+    }
+    .verdict.yes .word { color: var(--green); }
+    .verdict.partial .word { color: var(--amber); }
+    .verdict.no .word { color: var(--red); }
+    .summary, .warn, .pending, .target { margin: 0 0 1rem; }
+    .summary { font-size: 1.08rem; }
+    .warn {
+      background: #f8efd8;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      color: #5c4310;
+    }
+    .target {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    dl { margin: 0; padding: 0.2rem 1.3rem 1.1rem; }
+    .rowline {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 0.6rem;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--line);
+    }
+    dt { color: var(--muted); }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: nowrap; }
+    dd {
+      margin: 0;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+    }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.95rem; }
+    footer p { margin: 0.6rem 0; }
+    @media (max-width: 640px) {
+      .row { flex-direction: column; align-items: stretch; }
+      .rowline { grid-template-columns: 1fr; gap: 0.15rem; }
+      button[type="submit"] { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="mark">pqscan local demo</p>
+    <h1>Is this post-quantum?</h1>
+    <p class="lede">Paste one thing. A website, an SSH server, or a single public key. The verdict is yes, partial, or no, with the handshake or the key written out underneath.</p>
+    <form id="form">
+      <label for="q">Hostname, ssh:// URL, or public key</label>
+      <textarea id="q" name="input" spellcheck="false" autocomplete="off" placeholder="cloudflare.com"></textarea>
+      <div class="chips" aria-label="Examples">
+        <button class="chip" type="button" data-fill="cloudflare.com">cloudflare.com</button>
+        <button class="chip" type="button" data-fill="github.com">github.com</button>
+        <button class="chip" type="button" data-fill="ssh://github.com">ssh://github.com</button>
+      </div>
+      <div class="row">
+        <button type="submit" id="go">Check</button>
+        <p class="hint">A public key is parsed in memory and not saved. Anything that looks like a private key is refused.</p>
+      </div>
+    </form>
+    <section id="out" aria-live="polite"></section>
+    <footer>
+      <p><strong>Yes</strong> means a hybrid key exchange and a post-quantum signature or host key, or a stable <span class="mono">ssh-mldsa44-ed25519</span> public key. <strong>Partial</strong> means the key exchange is hybrid and the certificate or host key is still classical, or the key uses the obsolete experimental name and has to be regenerated. <strong>No</strong> means classical only.</p>
+      <p>By default this process dials only port 443 and port 22, and it refuses loopback, private, and link-local addresses. Start it with <span class="mono">--allow-private</span> to point it at a server on this machine.</p>
+    </footer>
+  </main>
+  <script>
+    const form = document.querySelector("#form");
+    const box = document.querySelector("#q");
+    const out = document.querySelector("#out");
+    const go = document.querySelector("#go");
+
+    document.querySelectorAll("[data-fill]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        box.value = btn.getAttribute("data-fill");
+        box.focus();
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = box.value;
+      go.disabled = true;
+      go.textContent = "Checking";
+      out.replaceChildren(pending());
+      try {
+        const res = await fetch("/api/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ input })
+        });
+        const data = await res.json();
+        render(data);
+      } catch (err) {
+        render({ error: "The response could not be read." });
+      } finally {
+        go.disabled = false;
+        go.textContent = "Check";
+      }
+    });
+
+    function pending() {
+      const p = document.createElement("p");
+      p.className = "pending";
+      p.textContent = "Checking. A website takes three TLS handshakes. An SSH server takes four connections. A public key stays on this machine.";
+      return p;
+    }
+
+    function render(data) {
+      const card = document.createElement("article");
+      card.className = "card";
+      const head = document.createElement("div");
+      const verdict = (data.verdict || "").toLowerCase();
+      head.className = "verdict " + (verdict || "bad");
+      const kicker = document.createElement("p");
+      kicker.className = "kicker";
+      kicker.textContent = data.kind === "private" ? "Refused" : "Post-quantum";
+      const word = document.createElement("p");
+      word.className = "word";
+      word.textContent = labelFor(data);
+      head.append(kicker, word);
+      if (data.target) {
+        const target = document.createElement("p");
+        target.className = "target";
+        target.textContent = data.target;
+        head.append(target);
+      }
+      if (data.summary) {
+        const summary = document.createElement("p");
+        summary.className = "summary";
+        summary.textContent = data.summary;
+        head.append(summary);
+      }
+      if (data.warning) {
+        const warn = document.createElement("p");
+        warn.className = "warn";
+        warn.textContent = data.warning;
+        head.append(warn);
+      }
+      if (data.error) {
+        const summary = document.createElement("p");
+        summary.className = "summary";
+        summary.textContent = data.error;
+        head.append(summary);
+      }
+      card.append(head);
+      if (Array.isArray(data.details) && data.details.length) {
+        const dl = document.createElement("dl");
+        data.details.forEach((row) => {
+          const line = document.createElement("div");
+          line.className = "rowline";
+          const dt = document.createElement("dt");
+          dt.textContent = row.label || "";
+          const dd = document.createElement("dd");
+          dd.textContent = row.value || "";
+          line.append(dt, dd);
+          dl.append(line);
+        });
+        card.append(dl);
+      }
+      out.replaceChildren(card);
+    }
+
+    function labelFor(data) {
+      if (data.verdict === "yes") return "Yes";
+      if (data.verdict === "partial") return "Partial";
+      if (data.verdict === "no") return "No";
+      if (data.kind === "private") return "Private key";
+      return "Not checked";
+    }
+  </script>
+</body>
+</html>
