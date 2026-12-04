@@ -6,7 +6,7 @@ En TLS el grupo se llama `X25519MLKEM768` ([IANA 4588, `0x11ec`](https://develop
 
 Cada apartado dice **probado** o **según la documentación**. Probado significa que el comando se ejecutó en la máquina que escribió este archivo. Según la documentación significa que la frase sale de la página enlazada y aquí no se ejecutó.
 
-La versión en inglés es [MIGRATION.md](MIGRATION.md). Cómo leer la salida de `pqscan` está en [README.es.md](README.es.md).
+La versión en inglés es [MIGRATION.md](MIGRATION.md). Cómo leer la salida de `pqscan` está en [RESEARCH.md](RESEARCH.md). La guía corta en español es [README.es.md](README.es.md).
 
 ## 1. Inventario
 
