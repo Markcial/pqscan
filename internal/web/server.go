@@ -15,7 +15,11 @@ import (
 	"github.com/markcial/pqscan/internal/check"
 )
 
-//go:embed static/index.html
+// static is the whole demo page. CSS and the script are inline in
+// index.html, and the directory is embedded so a `go run` of this module
+// never reads HTML, CSS, JS, or templates from the working directory.
+//
+//go:embed static
 var staticFiles embed.FS
 
 // Config is the demo server. AllowPrivate is the local-testing switch.

@@ -20,11 +20,14 @@ Quien grabe el handshake de hoy puede intentar descifrarlo más adelante, cuando
 
 [Go 1.26](https://go.dev/dl/) o posterior. TLS usa la biblioteca estándar. SSH usa [`golang.org/x/crypto/ssh`](https://pkg.go.dev/golang.org/x/crypto/ssh).
 
+Sin clonar. `@latest` es la última etiqueta.
+
 ```bash
-go install github.com/markcial/pqscan/cmd/pqscan@latest
+go run github.com/markcial/pqscan/cmd/pqscan-web@latest
+go run github.com/markcial/pqscan/cmd/pqscan@latest cloudflare.com
 ```
 
-Desde una copia del repositorio: `go build -o pqscan ./cmd/pqscan`. Si falta el puerto, es 443 en TLS y 22 en SSH.
+Desde una copia: `go run ./cmd/pqscan-web`. Si falta el puerto, es 443 en TLS y 22 en SSH.
 
 ## 🚀 Probarlo
 
@@ -75,7 +78,7 @@ Deja un algoritmo clásico para los clientes que aún no tienen el híbrido. No 
 
 ## 📖 La versión larga
 
-El método de los handshakes, las pasadas de diciembre de 2026, la matriz de versiones, las cautelas y las fuentes están en [RESEARCH.md](RESEARCH.md).
+El método de los handshakes, las pasadas de diciembre de 2026, la matriz de versiones, las cautelas y las fuentes están en [RESEARCH.md](RESEARCH.md). Agentes: [skills/pqscan/SKILL.md](skills/pqscan/SKILL.md).
 
 ## 📄 Licencia
 

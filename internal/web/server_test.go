@@ -26,6 +26,27 @@ import (
 	"github.com/markcial/pqscan/internal/check"
 )
 
+func TestPageIgnoresWorkingDirectory(t *testing.T) {
+	wd, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := os.Chdir(wd); err != nil {
+			t.Error(err)
+		}
+	})
+	if err := os.Chdir(t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	rec := httptest.NewRecorder()
+	New(Config{}).Handler().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+	body := rec.Body.Bytes()
+	if rec.Code != 200 || !bytes.Contains(body, []byte("<style>")) || !bytes.Contains(body, []byte("<script>")) {
+		t.Fatalf("embedded page %d %s", rec.Code, body)
+	}
+}
+
 func TestPageAndRefusals(t *testing.T) {
 	s := New(Config{Rate: 10, Window: time.Minute, Timeout: 2 * time.Second})
 	ts := httptest.NewServer(s.Handler())
