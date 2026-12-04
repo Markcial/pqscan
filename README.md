@@ -20,11 +20,14 @@ Someone who records today's handshake can try to decrypt it later, once a quantu
 
 [Go 1.26](https://go.dev/dl/) or newer. TLS uses the standard library. SSH uses [`golang.org/x/crypto/ssh`](https://pkg.go.dev/golang.org/x/crypto/ssh).
 
+No clone. `@latest` is the latest tag.
+
 ```bash
-go install github.com/markcial/pqscan/cmd/pqscan@latest
+go run github.com/markcial/pqscan/cmd/pqscan-web@latest
+go run github.com/markcial/pqscan/cmd/pqscan@latest cloudflare.com
 ```
 
-From a checkout: `go build -o pqscan ./cmd/pqscan`. A missing port means 443 for TLS and 22 for SSH.
+From a checkout: `go run ./cmd/pqscan-web`. A missing port means 443 for TLS and 22 for SSH.
 
 ## 🚀 Try it
 

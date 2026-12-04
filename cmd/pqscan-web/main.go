@@ -1,8 +1,7 @@
-// Command pqscan-web is the local demo. It serves one page on port 8080.
+// Command pqscan-web is the local demo. It serves one page on localhost:8080
+// and prints that URL. The page is embedded, so this works without a clone:
 //
-//	go run ./cmd/pqscan-web
-//
-// Then open http://localhost:8080
+//	go run github.com/markcial/pqscan/cmd/pqscan-web@latest
 package main
 
 import (
