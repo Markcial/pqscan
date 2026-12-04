@@ -78,7 +78,7 @@ Keep a classical algorithm for clients that do not have the hybrid yet. Do not o
 
 ## 📖 The long version
 
-Handshake method, the December 2026 runs, the version matrix, caveats, and sources: [RESEARCH.md](RESEARCH.md).
+Handshake method, the December 2026 runs, the version matrix, caveats, and sources: [RESEARCH.md](RESEARCH.md). Agents: [skills/pqscan/SKILL.md](skills/pqscan/SKILL.md).
 
 ## 📄 License
 

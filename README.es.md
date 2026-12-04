@@ -78,7 +78,7 @@ Deja un algoritmo clásico para los clientes que aún no tienen el híbrido. No 
 
 ## 📖 La versión larga
 
-El método de los handshakes, las pasadas de diciembre de 2026, la matriz de versiones, las cautelas y las fuentes están en [RESEARCH.md](RESEARCH.md).
+El método de los handshakes, las pasadas de diciembre de 2026, la matriz de versiones, las cautelas y las fuentes están en [RESEARCH.md](RESEARCH.md). Agentes: [skills/pqscan/SKILL.md](skills/pqscan/SKILL.md).
 
 ## 📄 Licencia
 
