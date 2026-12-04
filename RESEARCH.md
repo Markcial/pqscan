@@ -563,6 +563,18 @@ go build ./...
 
 CI runs those three on Go 1.26 and on the current stable Go. One test builds this CLI and points it at `examples/server` in both TLS modes. Another builds it and points `pqscan ssh` at an in-process SSH server in hybrid and classical modes. The demo tests post to `/api/check` against that example TLS server and an in-process SSH server.
 
+## Verified on
+
+4 December 2026, from the official tarballs, after checking the published checksum and the PGP signature:
+
+- OpenSSL 3.5.10 (1 Dec 2026). SHA-256 `809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03` matches openssl.org. The signature is the OpenSSL key `B146 647E 45A7 B339 47AB 226B 2A2C 87D1 6169 2D40`.
+- nginx 1.30.8, linked to that OpenSSL (`nginx -V` reports OpenSSL 3.5.10). The signature is Sergey Kandaurov's key published at nginx.org (`D678 6CE3 03D9 A902 2998 DC6C C846 4D54 9AF7 5C0A`).
+- OpenSSH 10.6p2, built against that OpenSSL (`OpenSSH_10.6p2, OpenSSL 3.5.10`). The base64 SHA-256 matches the 10.6p2 release note (`muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=`). The signature is Damien Miller's key from `https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/RELEASE_KEY.asc`.
+
+`nginx -t` accepted `ssl_ecdh_curve X25519MLKEM768/X25519:prime256v1`. On `127.0.0.1:18448`, `pqscan -insecure` reported TLS 1.3, `X25519MLKEM768`, hybrid `yes`, classical fallback `X25519`. `openssl s_client -groups X25519 -tls1_3` negotiated TLS 1.3 with peer temp key `X25519`.
+
+`sshd -t` accepted `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256`. `pqscan ssh 127.0.0.1:2229` negotiated `mlkem768x25519-sha256` (hybrid `yes`, classical `curve25519-sha256`). `ssh-keygen -t mldsa44-ed25519` and `pqscan pubkey -f` on the `.pub` printed `post-quantum: yes`. With that key as a host key, `pqscan ssh -require-pq-hostkey` exited 0 and the `PQ HOST KEY` column was `advertised`.
+
 ## License
 
 MIT. Copyright 2026 Marc Garcia Sastre.
