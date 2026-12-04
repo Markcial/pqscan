@@ -6,7 +6,7 @@ On TLS the group name is `X25519MLKEM768` ([IANA 4588, `0x11ec`](https://develop
 
 Each section is marked **tested** or **from docs**. Tested means the command was run on the machine that produced this file. From docs means the sentence comes from the linked page and was not run here.
 
-A shorter Spanish copy is [MIGRATION.es.md](MIGRATION.es.md). How to read `pqscan` output is in [README.md](README.md).
+A shorter Spanish copy is [MIGRATION.es.md](MIGRATION.es.md). How to read `pqscan` output is in [RESEARCH.md](RESEARCH.md). The short guide is [README.md](README.md).
 
 ## 1. Inventory
 
