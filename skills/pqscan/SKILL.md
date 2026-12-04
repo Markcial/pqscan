@@ -28,7 +28,7 @@ go run github.com/markcial/pqscan/cmd/pqscan@latest ssh -require-pq-hostkey -tim
 
 A missing port is 443 for TLS and 22 for SSH. In a `-f` file, blank lines and `#` comments are ignored. TLS opens three handshakes (default groups, hybrid only, classical only). SSH reads `SSH_MSG_KEXINIT`, runs three key exchanges, and disconnects. It does not authenticate a user.
 
-Exit 0: every host was reached and the required probe succeeded. Exit 1: a host was down, the handshake failed, or the hybrid was not negotiated. For SSH, an advertised sntrup name does not satisfy `-require-hybrid`. `-require-pq-hostkey` wants `ssh-mldsa44-ed25519`. The experimental `@openssh.com` name does not count. Exit 2: bad flags or no hosts.
+Exit 0: every host was reached and the required probe succeeded. Exit 1: a host was down, the handshake failed, or the hybrid was not negotiated. For SSH, an advertised sntrup name does not satisfy `-require-hybrid`. `-require-pq-hostkey` wants `ssh-mldsa44-ed25519`. The experimental `@openssh.com` name does not count. The pqscan binary exits 2 on a bad command line or no hosts; `go run` prints `exit status 2` and its own status is 1.
 
 Never pass a private key. `pubkey` refuses one and does not store the material. Scan public keys only (a `.pub` file or an `authorized_keys` line).
 
